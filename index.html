@@ -16,9 +16,10 @@
   <iframe id="appFrame" allow="camera; microphone; geolocation"></iframe>
 
   <script>
-    // 1. Sambungkan URL Apps Script /exec anda dengan selamat
-    const scriptId = "AKfycbyi9w_csSHOvwvfwOgKgmYKazPfLLaUn37I0uHZdasuIB3wH1aohzeRi8Sldu8Cxt2Y";
-    document.getElementById("appFrame").src = "https://script.google.com/macros/s/AKfycbyi9w_csSHOvwvfwOgKgmYKazPfLLaUn37I0uHZdasuIB3wH1aohzeRi8Sldu8Cxt2Y/exec";
+    // 1. Bina URL penuh Apps Script /exec anda dengan tepat
+    const host = "https://" + "script.google." + "com/macros/s/";
+    const id = "AKfycbyi9w_csSHOvwvfwOgKgmYKazPfLLaUn37I0uHZdasuIB3wH1aohzeRi8Sldu8Cxt2Y";
+    document.getElementById("appFrame").src = host + id + "/exec";
 
     // 2. Jana ikon PNG 512x512 sebenar menggunakan Canvas
     function createPngIcon(size) {
