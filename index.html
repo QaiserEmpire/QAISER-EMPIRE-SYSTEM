@@ -13,28 +13,29 @@
 </head>
 <body>
 
-  <iframe src="https://script.google.com/macros/s/AKfycbyi9w_csSHOvwvfwOgKgmYKazPfLLaUn37I0uHZdasuIB3wH1aohzeRi8Sldu8Cxt2Y/exec" allow="camera; microphone; geolocation"></iframe>
+  <iframe id="appFrame" allow="camera; microphone; geolocation"></iframe>
 
   <script>
-    // 1. Jana ikon PNG 512x512 sebenar menggunakan Canvas
+    // 1. Sambungkan URL Apps Script /exec anda dengan selamat
+    const scriptId = "AKfycbyi9w_csSHOvwvfwOgKgmYKazPfLLaUn37I0uHZdasuIB3wH1aohzeRi8Sldu8Cxt2Y";
+    document.getElementById("appFrame").src = "https://google.com" + scriptId + "/exec";
+
+    // 2. Jana ikon PNG 512x512 sebenar menggunakan Canvas
     function createPngIcon(size) {
       const canvas = document.createElement('canvas');
       canvas.width = size;
       canvas.height = size;
       const ctx = canvas.getContext('2d');
 
-      // Latar belakang gelap
       ctx.fillStyle = '#0f172a';
       ctx.fillRect(0, 0, size, size);
 
-      // Bulatan emas
       ctx.strokeStyle = '#eab308';
       ctx.lineWidth = size * 0.04;
       ctx.beginPath();
       ctx.arc(size / 2, size / 2, size * 0.38, 0, Math.PI * 2);
       ctx.stroke();
 
-      // Teks QE
       ctx.fillStyle = '#eab308';
       ctx.font = 'bold ' + (size * 0.35) + 'px sans-serif';
       ctx.textAlign = 'center';
@@ -44,10 +45,7 @@
       return canvas.toDataURL('image/png');
     }
 
-    const icon192 = createPngIcon(192);
-    const icon512 = createPngIcon(512);
-
-    // 2. Cipta manifest.json dengan PNG sebenar & URL penuh GitHub Pages
+    // 3. Cipta manifest.json dengan PNG sebenar
     const manifestData = {
       name: "Qaiser Empire - Order System",
       short_name: "Qaiser Empire",
@@ -57,25 +55,21 @@
       background_color: "#0f172a",
       theme_color: "#0f172a",
       icons: [
-        { src: icon192, sizes: "192x192", type: "image/png" },
-        { src: icon512, sizes: "512x512", type: "image/png" }
+        { src: createPngIcon(192), sizes: "192x192", type: "image/png" },
+        { src: createPngIcon(512), sizes: "512x512", type: "image/png" }
       ]
     };
 
-    const stringManifest = JSON.stringify(manifestData);
-    const blob = new Blob([stringManifest], {type: 'application/json'});
-    const manifestURL = URL.createObjectURL(blob);
+    const blob = new Blob([JSON.stringify(manifestData)], {type: 'application/json'});
     const link = document.createElement('link');
     link.rel = 'manifest';
-    link.href = manifestURL;
+    link.href = URL.createObjectURL(blob);
     document.head.appendChild(link);
 
-    // 3. Daftarkan Service Worker
+    // 4. Daftarkan Service Worker
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js')
-          .then(reg => console.log('SW aktif'))
-          .catch(err => console.log('SW ralat:', err));
+        navigator.serviceWorker.register('./sw.js');
       });
     }
   </script>
