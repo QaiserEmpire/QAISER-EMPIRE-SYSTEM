@@ -21,52 +21,6 @@
     const id = "AKfycbyi9w_csSHOvwvfwOgKgmYKazPfLLaUn37I0uHZdasuIB3wH1aohzeRi8Sldu8Cxt2Y";
     document.getElementById("appFrame").src = host + id + "/exec";
 
-    // 2. Jana ikon PNG 512x512 sebenar menggunakan Canvas
-    function createPngIcon(size) {
-      const canvas = document.createElement('canvas');
-      canvas.width = size;
-      canvas.height = size;
-      const ctx = canvas.getContext('2d');
-
-      ctx.fillStyle = '#0f172a';
-      ctx.fillRect(0, 0, size, size);
-
-      ctx.strokeStyle = '#eab308';
-      ctx.lineWidth = size * 0.04;
-      ctx.beginPath();
-      ctx.arc(size / 2, size / 2, size * 0.38, 0, Math.PI * 2);
-      ctx.stroke();
-
-      ctx.fillStyle = '#eab308';
-      ctx.font = 'bold ' + (size * 0.35) + 'px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('QE', size / 2, size / 2 + (size * 0.03));
-
-      return canvas.toDataURL('image/png');
-    }
-
-    // 3. Cipta manifest.json dengan PNG sebenar
-    const manifestData = {
-      name: "Qaiser Empire - Order System",
-      short_name: "Qaiser Empire",
-      start_url: window.location.href,
-      scope: window.location.origin + "/QAISER-EMPIRE-SYSTEM/",
-      display: "standalone",
-      background_color: "#0f172a",
-      theme_color: "#0f172a",
-      icons: [
-        { src: createPngIcon(192), sizes: "192x192", type: "image/png" },
-        { src: createPngIcon(512), sizes: "512x512", type: "image/png" }
-      ]
-    };
-
-    const blob = new Blob([JSON.stringify(manifestData)], {type: 'application/json'});
-    const link = document.createElement('link');
-    link.rel = 'manifest';
-    link.href = URL.createObjectURL(blob);
-    document.head.appendChild(link);
-
     // 4. Daftarkan Service Worker
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
