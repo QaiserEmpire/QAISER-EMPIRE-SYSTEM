@@ -4,6 +4,7 @@
   "start_url": "/QAISER-EMPIRE-SYSTEM/",
   "scope": "/QAISER-EMPIRE-SYSTEM/",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#0f172a",
   "theme_color": "#0f172a",
   "icons": [
